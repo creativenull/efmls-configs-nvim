@@ -155,6 +155,31 @@ vim.api.nvim_create_autocmd('BufWritePost', {
 2. If you do not want to write and maintain the code above, then you can rely on a plugin like
    [lukas-reineke/lsp-format.nvim][lsp-format] which makes it easier to format on save.
 
+### Lint `SKILL.md` with LintLang
+
+On macOS or Linux, put [LintLang 0.9.0](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.9.0),
+`jq`, and `efm-langserver` on your PATH. With Neovim 0.11 or later, use this
+separate opt-in EFM client to lint only buffers named `SKILL.md`. It checks
+unsaved text and resolves relative references from the skill's directory.
+
+```lua
+vim.lsp.config('efm_lintlang', {
+  cmd = { 'efm-langserver' },
+  filetypes = { 'markdown' },
+  root_dir = function(bufnr, on_dir)
+    local filename = vim.api.nvim_buf_get_name(bufnr)
+    if vim.fs.basename(filename) == 'SKILL.md' then
+      on_dir(vim.fs.dirname(filename))
+    end
+  end,
+  settings = {
+    rootMarkers = {},
+    languages = { markdown = { require('efmls-configs.linters.lintlang') } },
+  },
+})
+vim.lsp.enable('efm_lintlang')
+```
+
 ## Troubleshooting
 
 See also `:help efmls-configs-issues` to view docs inside neovim.

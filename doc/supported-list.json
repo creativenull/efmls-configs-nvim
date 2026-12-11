@@ -682,6 +682,10 @@
         "url": "https://languagetool.org/"
       },
       {
+        "name": "lintlang",
+        "url": "https://github.com/hermes-labs-ai/lintlang"
+      },
+      {
         "name": "proselint",
         "url": "http://proselint.com/"
       },
