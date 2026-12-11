@@ -5,9 +5,14 @@
 local sourceText = require('efmls-configs.utils').sourceText
 local fs = require('efmls-configs.fs')
 
+-- EFM invokes sh on macOS and Linux, independently of Neovim's configured shell.
+local function quote_sh(value)
+  return "'" .. (value:gsub("'", "'\\''")) .. "'"
+end
+
 local linter = 'lintlang'
-local executable = vim.fn.shellescape(fs.executable(linter))
-local jq = vim.fn.shellescape(fs.executable('jq'))
+local executable = quote_sh(fs.executable(linter))
+local jq = quote_sh(fs.executable('jq'))
 
 local sarif_to_errorformat = [[
   def inline: gsub("[\r\n]+"; " ");
@@ -36,7 +41,7 @@ local command = string.format(
   '%s scan --format sarif --stdin-filename SKILL.md - 2>/dev/null | %s -Rrs %s',
   executable,
   jq,
-  vim.fn.shellescape(sarif_to_errorformat)
+  quote_sh(sarif_to_errorformat)
 )
 
 return {

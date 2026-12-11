@@ -173,6 +173,7 @@ vim.lsp.config('efm_lintlang', {
     end
   end,
   settings = {
+    rootMarkers = {},
     languages = { markdown = { require('efmls-configs.linters.lintlang') } },
   },
 })
