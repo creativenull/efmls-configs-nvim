@@ -58,6 +58,12 @@ local cspell = require('efmls-configs.linters.cspell')
 local languagetool = require('efmls-configs.linters.languagetool')
 ```
 
+`lintlang` [https://github.com/hermes-labs-ai/lintlang](https://github.com/hermes-labs-ai/lintlang)
+
+```lua
+local lintlang = require('efmls-configs.linters.lintlang')
+```
+
 `proselint` [http://proselint.com/](http://proselint.com/)
 
 ```lua
